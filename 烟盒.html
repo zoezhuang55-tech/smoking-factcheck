@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事实核查｜吸烟导致足部坏死和截肢？</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f7fa;
+            color: #1e2a3e;
+            line-height: 1.5;
+            padding: 40px 20px;
+        }
+        .page {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: transparent;
+        }
+        .hero {
+            margin-bottom: 48px;
+        }
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e2a3e;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .hero .sub {
+            font-size: 18px;
+            color: #5a6874;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 20px;
+            text-align: left;
+        }
+        .section {
+            margin: 60px 0 50px;
+        }
+        .section h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e2a3e;
+            margin-bottom: 16px;
+            border-left: 5px solid #c41e3a;
+            padding-left: 20px;
+        }
+        .section p {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .section .chart-caption {
+            font-size: 14px;
+            color: #7f8c8d;
+            text-align: center;
+            margin-top: 12px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 15px;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 16px;
+            text-align: center;
+        }
+        .data-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+        }
+        .conclusion {
+            margin: 50px 0 30px;
+        }
+        .conclusion p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+        .source-note {
+            font-size: 13px;
+            color: #95a5a6;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
+            margin-top: 32px;
+            line-height: 1.6;
+        }
+        .chart-container {
+            margin: 20px 0;
+            background: transparent;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+<div class="page">
+    <div class="hero">
+        <h1>烟盒上的警示语说"吸烟导致足部坏死和截肢"——这是真的吗？</h1>
+        <div class="sub">一项针对香港2027年新烟盒警示的事实核查</div>
+    </div>
+
+    <!-- 第一章 -->
+    <div class="section">
+        <h2>一、从吸烟到截肢：一条长达10–20年的血管崩溃之路</h2>
+        <p>烟盒上的警示语只有8个字："吸烟导致足部坏死和截肢"。但医学上，这个过程需要经过 9 个阶段、历时 10–20 年：</p>
+        <p style="background:#f1f5f9; padding:12px; border-radius:12px; text-align:center;">
+           吸烟 → 内皮损伤 → 动脉粥样硬化 → 血管狭窄 → 间歇性跛行 → 静息痛 → 溃疡 → 坏疽 → 截肢
+        </p>
+        <p>2014年发表于《Heart》（BMJ集团）的一项Meta分析，纳入了55项研究、超过5万名参与者，证实：当前吸烟者患外周动脉疾病（PAD）的风险，是从不吸烟者的2.71倍（OR=2.71, 95% CI 2.28–3.21）¹。</p>
+        <p>PAD是足部坏死和截肢的最主要病因。当下肢动脉因粥样硬化而狭窄或闭塞，足部组织因缺血而逐渐坏死。但这个过程不是一蹴而就的——从第一口烟到最终截肢，通常需要数十年。烟盒上的表述省略了整个时间维度，让读者误以为"吸烟会直接导致截肢"，而忽略了漫长的病理进展。</p>
+        <div class="chart-container" id="flow-chart-container"></div>
+        <div class="chart-caption">图表1：从吸烟到截肢的9个阶段（鼠标悬停查看详细数据） | 颜色从绿到黑表示病情加重</div>
+    </div>
+
+    <!-- 第二章 -->
+    <div class="section">
+        <h2>二、吸得越多，风险越高：被省略的"剂量效应"</h2>
+        <p>"吸烟导致截肢"的另一个重大省略是剂量——吸多少才算危险？科学证据显示，风险与吸烟量呈明确的正相关：</p>
+        <table class="data-table">
+            <thead><tr><th>吸烟量（包/年）</th><th>PAD 相对风险</th></tr></thead>
+            <tbody>
+                <tr><td>从未吸烟</td><td>1.0x（基准）</td> </tr>
+                <tr><td>10 包/年</td><td>1.5x</td> </tr>
+                <tr><td>20 包/年</td><td>2.0x</td> </tr>
+                <tr><td>30 包/年</td><td>2.7x</td> </tr>
+                <tr><td>40 包/年</td><td>3.5x</td> </tr>
+                <tr><td>50 包/年</td><td>4.0x</td> </tr>
+            </tbody>
+        </table>
+        <p>约翰霍普金斯大学2019年的一项大型研究发现，吸烟超过40包/年的人群，PAD风险是从不吸烟者的4倍²——这一关联强度甚至超过了吸烟与冠心病（2.1倍）或中风（1.8倍）的关联。2024年《PLoS ONE》的一项Meta分析进一步证实：每多吸1支烟/天，PAD的超额风险就增加20%³。</p>
+        <p>这意味着，烟盒上的"吸烟导致截肢"虽然方向正确，但完全省略了"吸多少"这个关键信息——偶尔吸烟者与重度吸烟者的风险差异巨大，而烟盒无法区分。</p>
+        <div class="chart-container" id="dose-chart-container"></div>
+        <div class="chart-caption">图表2：吸烟量（包/年）与PAD风险的剂量反应曲线 | 每增加1支/天，超额风险增加20%</div>
+    </div>
+
+    <!-- 第三章 -->
+    <div class="section">
+        <h2>三、吸烟者 vs 非吸烟者：截肢风险的真实差距</h2>
+        <p>将两组人群直接对比，数字差异更加直观：</p>
+        <table class="data-table">
+            <thead><tr><th>指标</th><th>非吸烟人群</th><th>吸烟人群</th> </tr>
+            </thead>
+            <tbody>
+                <tr><td>PAD 发生率</td><td>约 3–5%</td><td>约 10–15%</td> </tr>
+                <tr><td>截肢相对风险</td><td>1.0x（基准）</td><td>3.5x（范围 3–4 倍）</td> </tr>
+                <tr><td>Buerger 病占比</td><td>&lt;5%</td><td>80–95%</td> </tr>
+            </tbody>
+        </table>
+        <p>Buerger病（血栓闭塞性脉管炎）是一个例外——这是一种与吸烟呈极强因果关系的罕见血管病，主要影响中小动脉，导致手指脚趾缺血坏死，严重时必须截肢。1999年《Journal of Vascular Surgery》的研究显示，Buerger病患者中93.2%有吸烟史⁴。不过，Buerger病仅占所有PAD病例的很小比例（&lt;5%）。绝大多数吸烟相关的截肢，仍是通过"动脉粥样硬化 → PAD → 坏疽"这一经典路径发生。</p>
+        <div class="chart-container" id="risk-chart-container"></div>
+        <div class="chart-caption">图表3：吸烟者与非吸烟者的PAD发生率及截肢风险对比 | 吸烟人群截肢风险是非吸烟者的3.5倍</div>
+    </div>
+
+    <!-- 核查结论（已删除指定句子） -->
+    <div class="conclusion">
+        <p>核查结论："吸烟导致足部坏死和截肢"这句话是真实的，但它被严重简化了。吸烟确实显著增加截肢风险，吸烟者风险约为非吸烟者的3.5倍。然而，烟盒省略了三个关键信息：第一，从吸烟到截肢通常需要10–20年的漫长病程；第二，风险与吸烟量成正比，轻度吸烟者（1.5倍）与重度吸烟者（4倍）的风险差异巨大；第三，截肢前要经历内皮损伤、动脉硬化、跛行、溃疡、坏疽等多个中间阶段。</p>
+    </div>
+
+    <div class="source-note">
+        <strong>数据来源：</strong><br>
+        ¹ Lu et al., <em>Heart</em>, 2014; 100(5):414-423.<br>
+        ² Johns Hopkins研究, <em>Journal of the American College of Cardiology</em>, 2019.<br>
+        ³ <em>PLoS ONE</em>, 2024.<br>
+        ⁴ Sasaki et al., <em>Journal of Vascular Surgery</em>, 1999; 30(5):849-853.<br>
+        另：PAD自然病程模型参考 Norgren et al., <em>EJVES</em>, 2007；动脉粥样硬化进展时间基于 Framingham 心脏研究。
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    // ==================== 图表1：流程图 ====================
+    (function initFlow() {
+        const steps = [
+            { label: "吸烟", detail: "每天1-2包", color: "#4caf50", time: "起点",
+              description: "烟草中的尼古丁和一氧化碳损伤血管内皮，启动动脉粥样硬化进程。",
+              data: "吸烟者PAD风险 OR=2.71 (95% CI 2.28-3.21)" },
+            { label: "内皮损伤", detail: "血管内壁受损", color: "#8bc34a", time: "数周-数月",
+              description: "内皮依赖性舒张功能下降，一氧化碳降低携氧能力，炎症反应启动。",
+              data: "内皮功能下降约30%，黏附分子表达增加" },
+            { label: "动脉粥样硬化", detail: "斑块形成", color: "#ffc107", time: "5-10年",
+              description: "脂质沉积、斑块形成，血管壁增厚。吸烟者斑块进展速度是非吸烟者的2-3倍。",
+              data: "下肢动脉粥样硬化发生率增加3-4倍" },
+            { label: "血管狭窄", detail: "管腔阻塞>50%", color: "#ff9800", time: "10-15年",
+              description: "狭窄超过50%后，运动时血供不足；晚期静息时也受影响。",
+              data: "PAD患者中约20-25%最终需要截肢" },
+            { label: "间歇性跛行", detail: "行走时腿痛", color: "#ff5722", time: "10-20年",
+              description: "小腿肌肉缺血疼痛，休息可缓解，典型PAD早期症状。",
+              data: "约1/3的PAD患者有间歇性跛行" },
+            { label: "静息痛", detail: "不活动也痛", color: "#d32f2f", time: "15-25年",
+              description: "肢体严重缺血，夜间疼痛加重，慢性威胁性肢体缺血（CLTI）标志。",
+              data: "CLTI患者1年内截肢率约25%" },
+            { label: "溃疡", detail: "皮肤破溃", color: "#b71c1c", time: "晚期",
+              description: "难以愈合的足部溃疡，常见于足趾、足跟。吸烟使愈合时间延长40%。",
+              data: "糖尿病足溃疡患者中吸烟者占40-60%" },
+            { label: "坏疽", detail: "组织坏死", color: "#212121", time: "终末期",
+              description: "组织缺血坏死呈黑色，可继发感染，危及生命。",
+              data: "坏疽后截肢率极高，常需紧急手术" },
+            { label: "截肢", detail: "最终结局", color: "#000000", time: "终末期",
+              description: "当坏疽无法控制、感染扩散或剧烈疼痛时，必须截肢保命。",
+              data: "Buerger病患者中93.2%有吸烟史；截肢后5年死亡率约50%" }
+        ];
+        const cols = 3, rows = 3, boxWidth = 360, boxHeight = 160, gapX = 100, gapY = 110;
+        const positions = [];
+        for (let row = 0; row < rows; row++) {
+            for (let col = 0; col < cols; col++) {
+                let actualCol = col;
+                if (row % 2 === 1) actualCol = cols - 1 - col;
+                const x = actualCol * (boxWidth + gapX);
+                const y = row * (boxHeight + gapY);
+                const stepIdx = row * cols + col;
+                positions.push({ stepIdx, x, y, row, col: actualCol });
+            }
+        }
+        const stepPositions = new Array(steps.length);
+        positions.forEach(p => { stepPositions[p.stepIdx] = { x: p.x, y: p.y, row: p.row, col: p.col }; });
+        const maxX = (cols-1)*(boxWidth+gapX)+boxWidth;
+        const maxY = (rows-1)*(boxHeight+gapY)+boxHeight;
+        const margin = { top: 60, right: 80, bottom: 60, left: 80 };
+        const width = maxX + margin.left + margin.right;
+        const height = maxY + margin.top + margin.bottom;
+        const svg = d3.select("#flow-chart-container")
+            .append("svg")
+            .attr("viewBox", `0 0 ${width} ${height}`)
+            .attr("preserveAspectRatio", "xMidYMid meet")
+            .style("width", "100%")
+            .style("height", "auto")
+            .style("min-width", "1000px")
+            .append("g")
+            .attr("transform", `translate(${margin.left},${margin.top})`);
+        svg.append("defs").append("marker")
+            .attr("id", "arrowhead")
+            .attr("viewBox", "0 -5 10 10")
+            .attr("refX", 12)
+            .attr("refY", 0)
+            .attr("markerWidth", 12)
+            .attr("markerHeight", 12)
+            .attr("orient", "auto")
+            .append("path")
+            .attr("d", "M0,-5L10,0L0,5")
+            .attr("fill", "#495057");
+        for (let i=0; i<steps.length-1; i++) {
+            const from = stepPositions[i];
+            const to = stepPositions[i+1];
+            if (!from || !to) continue;
+            const fromCenterX = from.x + boxWidth/2;
+            const fromBottomY = from.y + boxHeight;
+            const toCenterX = to.x + boxWidth/2;
+            const toTopY = to.y;
+            if (from.row === to.row) {
+                let fromX, toX, fromY, toY;
+                if (from.col < to.col) {
+                    fromX = from.x + boxWidth;
+                    toX = to.x;
+                    fromY = toY = from.y + boxHeight/2;
+                } else {
+                    fromX = from.x;
+                    toX = to.x + boxWidth;
+                    fromY = toY = from.y + boxHeight/2;
+                }
+                svg.append("line")
+                    .attr("class", "arrow-line")
+                    .attr("x1", fromX).attr("y1", fromY)
+                    .attr("x2", toX).attr("y2", toY)
+                    .attr("marker-end", "url(#arrowhead)")
+                    .attr("stroke", "#495057").attr("stroke-width", 5);
+            } else {
+                const vertOffset = gapY/2;
+                const pathData = `M ${fromCenterX} ${fromBottomY} L ${fromCenterX} ${fromBottomY+vertOffset} L ${toCenterX} ${fromBottomY+vertOffset} L ${toCenterX} ${toTopY}`;
+                svg.append("path")
+                    .attr("class", "arrow-line")
+                    .attr("d", pathData)
+                    .attr("marker-end", "url(#arrowhead)")
+                    .attr("stroke", "#495057").attr("stroke-width", 5);
+            }
+        }
+        const tooltip = d3.select("body").append("div")
+            .style("position", "absolute")
+            .style("background", "#1e2a3e").style("color", "#fff")
+            .style("padding", "10px 14px").style("border-radius", "8px")
+            .style("font-size", "13px").style("pointer-events", "none")
+            .style("opacity", 0).style("z-index", 100)
+            .style("max-width", "300px");
+        steps.forEach((step, idx) => {
+            const pos = stepPositions[idx];
+            if (!pos) return;
+            const {x,y} = pos;
+            const group = svg.append("g")
+                .attr("transform", `translate(${x},${y})`)
+                .style("cursor", "pointer");
+            group.append("rect")
+                .attr("width", boxWidth).attr("height", boxHeight)
+                .attr("fill", step.color).attr("rx", 16);
+            group.append("text")
+                .attr("x", boxWidth/2).attr("y", boxHeight/2 - 15)
+                .text(step.label)
+                .attr("fill", "#ffffff").attr("font-size", "36px")
+                .attr("font-weight", "800").attr("text-anchor", "middle");
+            group.append("text")
+                .attr("x", boxWidth/2).attr("y", boxHeight/2 + 28)
+                .text(step.detail)
+                .attr("fill", "#ffffff").attr("font-size", "20px")
+                .attr("text-anchor", "middle");
+            group.append("text")
+                .attr("x", boxWidth/2).attr("y", boxHeight - 20)
+                .text(step.time)
+                .attr("fill", "#ffffff").attr("font-size", "18px")
+                .attr("text-anchor", "middle");
+            group.on("mouseover", function(event) {
+                tooltip.style("opacity", 1)
+                    .html(`<strong>${step.label} · ${step.detail}</strong><br><span style="color:#aaa;">${step.time}</span><br><br>${step.description}<br><br><span style="color:#ffb347;">关键数据：</span> ${step.data}`)
+                    .style("left", (event.pageX+15)+"px")
+                    .style("top", (event.pageY-10)+"px");
+            }).on("mouseout", () => tooltip.style("opacity", 0));
+        });
+    })();
+
+    // ==================== 图表2：剂量效应曲线（修正X轴位置） ====================
+    (function initDose() {
+        const doseData = [
+            { packs: 0, risk: 1.0, label: "从未吸烟" },
+            { packs: 10, risk: 1.5, label: "10包/年" },
+            { packs: 20, risk: 2.0, label: "20包/年" },
+            { packs: 30, risk: 2.7, label: "30包/年" },
+            { packs: 40, risk: 3.5, label: "40包/年" },
+            { packs: 50, risk: 4.0, label: "50包/年" }
+        ];
+
+        const margin = { top: 60, right: 90, bottom: 100, left: 140 };
+        const width = 1200 - margin.left - margin.right;
+        const height = 700 - margin.top - margin.bottom;
+
+        const svg = d3.select("#dose-chart-container")
+            .append("svg")
+            .attr("viewBox", `0 0 ${width+margin.left+margin.right} ${height+margin.top+margin.bottom}`)
+            .attr("preserveAspectRatio", "xMidYMid meet")
+            .style("width", "100%").style("height", "auto")
+            .style("min-width", "1100px")
+            .append("g")
+            .attr("transform", `translate(${margin.left},${margin.top})`);
+
+        // X轴 - 修正位置：现在与Y轴底部对齐（translate(0, height)）
+        const xScale = d3.scaleLinear().domain([-5, 62]).range([0, width]);
+        const xAxis = d3.axisBottom(xScale).tickValues([0,10,20,30,40,50]).tickFormat(d => d + "包/年");
+        svg.append("g").attr("transform", `translate(0, ${height})`).call(xAxis)
+            .selectAll("text").style("font-size", "16px").style("font-weight", "600").style("fill", "#2c3e50");
+
+        // X轴标题
+        svg.append("text")
+            .attr("x", width/2).attr("y", height+50)
+            .attr("text-anchor", "middle")
+            .style("font-size", "20px").style("font-weight", "700").style("fill", "#1e2a3e")
+            .text("累计吸烟量（包/年）");
+
+        // Y轴
+        const yScale = d3.scaleLinear().domain([0, 5.3]).range([height, 0]);
+        const yAxis = d3.axisLeft(yScale).tickValues([0,1,2,3,4,5]).tickFormat(d => d + "x");
+        svg.append("g").call(yAxis)
+            .selectAll("text").style("font-size", "16px").style("font-weight", "600");
+
+        // Y轴标题
+        svg.append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -height/2)
+            .attr("y", -80)
+            .attr("text-anchor", "middle")
+            .style("font-size", "20px").style("font-weight", "700").style("fill", "#1e2a3e")
+            .text("PAD相对风险（倍数）");
+
+        // 网格线
+        svg.selectAll(".grid-line")
+            .data([1,2,3,4,5]).enter()
+            .append("line")
+            .attr("x1",0).attr("x2",width)
+            .attr("y1", d=>yScale(d)).attr("y2", d=>yScale(d))
+            .attr("stroke","#e0e0e0").attr("stroke-dasharray","6,5").attr("stroke-width",1.5);
+
+        // 基准线
+        svg.append("line")
+            .attr("x1",0).attr("x2",width)
+            .attr("y1", yScale(1)).attr("y2", yScale(1))
+            .attr("stroke","#999").attr("stroke-dasharray","8,5").attr("stroke-width",2);
+        svg.append("text")
+            .attr("x", width-15).attr("y", yScale(1)-12)
+            .attr("text-anchor","end")
+            .style("font-size","15px").style("fill","#777").style("font-weight","500")
+            .text("基准线（从未吸烟者）");
+
+        // 趋势线
+        const lineGen = d3.line()
+            .x(d=>xScale(d.packs))
+            .y(d=>yScale(d.risk))
+            .curve(d3.curveMonotoneX);
+        svg.append("path")
+            .datum(doseData)
+            .attr("d", lineGen)
+            .attr("stroke","#c41e3a").attr("stroke-width",5).attr("fill","none");
+
+        // 散点
+        svg.selectAll(".dose-point")
+            .data(doseData).enter()
+            .append("circle")
+            .attr("class", "dose-point")
+            .attr("cx", d=>xScale(d.packs))
+            .attr("cy", d=>yScale(d.risk))
+            .attr("r", 11)
+            .attr("fill","#c41e3a").attr("stroke","#fff").attr("stroke-width",3);
+
+        // 数值标注
+        const annotations = [
+            { packs:20, risk:2.0, text:"2.0x", offsetY:-26 },
+            { packs:30, risk:2.7, text:"2.7x", offsetY:-28 },
+            { packs:40, risk:3.5, text:"3.5x", offsetY:-32 },
+            { packs:50, risk:4.0, text:"4.0x", offsetY:-36 }
+        ];
+        annotations.forEach(d=>{
+            svg.append("text")
+                .attr("x", xScale(d.packs))
+                .attr("y", yScale(d.risk)+d.offsetY)
+                .attr("text-anchor","middle")
+                .style("font-size","19px").style("font-weight","800")
+                .style("fill","#c41e3a")
+                .style("paint-order","stroke").style("stroke","#fff").style("stroke-width","3px")
+                .text(d.text);
+        });
+
+        // 悬停提示
+        const tooltip = d3.select("body").append("div")
+            .style("position","absolute")
+            .style("background","#1e2a3e").style("color","#fff")
+            .style("padding","10px 14px").style("border-radius","8px")
+            .style("font-size","13px").style("pointer-events","none")
+            .style("opacity",0).style("z-index",100);
+
+        svg.selectAll(".dose-point")
+            .on("mouseover", function(event,d){
+                const percent = ((d.risk-1)*100).toFixed(0);
+                tooltip.style("opacity",1)
+                    .html(`<strong>${d.label}</strong><br>PAD相对风险: ${d.risk}x<br>相当于每天吸 ${(d.packs/20).toFixed(1)} 包，持续20年<br>${d.packs===0 ? "基准线（从未吸烟）" : `比从未吸烟者高 ${percent}%`}`)
+                    .style("left", (event.pageX+15)+"px")
+                    .style("top", (event.pageY-10)+"px");
+            })
+            .on("mouseout", ()=>tooltip.style("opacity",0));
+    })();
+
+    // ==================== 图表3：柱状对比图 ====================
+    (function initBar() {
+        const barData = [
+            { group: "非吸烟人群", risk: 1.0, padOR: 1.0, padCI: [1.0,1.0], color: "#4caf50", detail: "PAD发生率约3-5%" },
+            { group: "吸烟人群", risk: 3.5, padOR: 2.71, padCI: [2.28,3.21], color: "#d32f2f", detail: "PAD发生率约10-15%" }
+        ];
+
+        const margin = { top: 60, right: 60, bottom: 100, left: 140 };
+        const width = 1100 - margin.left - margin.right;
+        const height = 600 - margin.top - margin.bottom;
+
+        const svg = d3.select("#risk-chart-container")
+            .append("svg")
+            .attr("viewBox", `0 0 ${width+margin.left+margin.right} ${height+margin.top+margin.bottom}`)
+            .attr("preserveAspectRatio", "xMidYMid meet")
+            .style("width", "100%").style("height", "auto")
+            .style("min-width", "900px")
+            .append("g")
+            .attr("transform", `translate(${margin.left},${margin.top})`);
+
+        const xScale = d3.scaleBand().domain(barData.map(d=>d.group)).range([0,width]).padding(0.35);
+        const yScale = d3.scaleLinear().domain([0,4.5]).range([height,0]);
+
+        // Y轴
+        const yAxis = d3.axisLeft(yScale).tickValues([0,1,2,3,4]).tickFormat(d=>d+"x").tickSize(-width);
+        svg.append("g").call(yAxis)
+            .selectAll("text").style("font-size","16px").style("fill","#444");
+
+        // Y轴标题
+        svg.append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -height/2)
+            .attr("y", -80)
+            .attr("text-anchor", "middle")
+            .style("font-size","20px").style("font-weight","700").style("fill","#2c3e50")
+            .text("相对截肢风险（倍数）");
+
+        // 网格线
+        svg.selectAll(".grid-line")
+            .data([1,2,3,4]).enter()
+            .append("line")
+            .attr("x1",0).attr("x2",width)
+            .attr("y1", d=>yScale(d)).attr("y2", d=>yScale(d))
+            .attr("stroke","#e9ecef").attr("stroke-dasharray","4,4").attr("stroke-width",1);
+
+        // X轴
+        const xAxis = d3.axisBottom(xScale).tickSize(0);
+        svg.append("g").attr("transform", `translate(0,${height})`).call(xAxis)
+            .selectAll("text").style("font-size","18px").style("font-weight","700").style("fill","#333");
+
+        svg.append("text")
+            .attr("x", width/2).attr("y", height+60)
+            .attr("text-anchor","middle")
+            .style("font-size","20px").style("font-weight","700").style("fill","#2c3e50")
+            .text("人群分组");
+
+        // 基准线
+        svg.append("line")
+            .attr("x1",0).attr("x2",width)
+            .attr("y1", yScale(1)).attr("y2", yScale(1))
+            .attr("stroke","#999").attr("stroke-dasharray","8,5").attr("stroke-width",2);
+        svg.append("text")
+            .attr("x",10).attr("y", yScale(1)-12)
+            .style("font-size","15px").style("fill","#777")
+            .text("基准线 1.0x");
+
+        // 柱子
+        const tooltip = d3.select("body").append("div")
+            .style("position","absolute")
+            .style("background","#1e2a3e").style("color","#fff")
+            .style("padding","10px 14px").style("border-radius","8px")
+            .style("font-size","13px").style("pointer-events","none")
+            .style("opacity",0).style("z-index",100);
+
+        barData.forEach(d => {
+            const x = xScale(d.group);
+            const barWidth = xScale.bandwidth();
+            const g = svg.append("g");
+            g.append("rect")
+                .attr("x", x).attr("y", yScale(d.risk))
+                .attr("width", barWidth).attr("height", height - yScale(d.risk))
+                .attr("fill", d.color).attr("rx", 12);
+            g.append("text")
+                .attr("x", x+barWidth/2).attr("y", yScale(d.risk)-20)
+                .attr("text-anchor","middle")
+                .style("font-size","26px").style("font-weight","800").style("fill", d.color)
+                .text(d.risk+"x");
+            if (d.risk > 1.5) {
+                g.append("text")
+                    .attr("x", x+barWidth/2)
+                    .attr("y", yScale(d.risk) + (height-yScale(d.risk))/2 + 8)
+                    .attr("text-anchor","middle")
+                    .style("font-size","16px").style("font-weight","600").style("fill","white")
+                    .text(d.detail);
+            }
+            g.on("mouseover", function(event) {
+                tooltip.style("opacity",1)
+                    .html(`<strong>${d.group}</strong><br>截肢相对风险: ${d.risk}x<br>PAD风险: OR=${d.padOR} (95% CI ${d.padCI[0]}–${d.padCI[1]})<br>${d.detail}`)
+                    .style("left", (event.pageX+15)+"px")
+                    .style("top", (event.pageY-10)+"px");
+            }).on("mouseout", () => tooltip.style("opacity",0));
+        });
+    })();
+});
+</script>
+</body>
+</html>
